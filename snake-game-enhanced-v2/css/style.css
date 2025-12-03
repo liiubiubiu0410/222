@@ -1,0 +1,628 @@
+/* CSS变量定义 */
+:root {
+    --snake-head-color: #e74c3c;
+    --snake-body-color: #2ecc71;
+    --snake-border-color: #27ae60;
+    --food-color: #f39c12;
+    --background-color: #0c0c0c;
+}
+
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: #fff;
+    min-height: 100vh;
+    background-image: linear-gradient(135deg, #0c0c0c 25%, #1a1a1a 25%, #1a1a1a 50%, #0c0c0c 50%, #0c0c0c 75%, #1a1a1a 75%, #1a1a1a 100%);
+    background-size: 40px 40px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(20, 20, 20, 0.9) 100%);
+    z-index: -1;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* 动态流动覆盖层 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 255, 255, 0.02) 10px,
+        rgba(255, 255, 255, 0.02) 20px
+    );
+    z-index: -1;
+    animation: flow 20s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* 装饰性圆点 */
+.decorative-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.dot {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: pulse 3s infinite alternate;
+}
+
+/* 背景流动动画 */
+@keyframes flow {
+    0% {
+        transform: translateY(0) translateX(0);
+    }
+    100% {
+        transform: translateY(-100px) translateX(-100px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0.3;
+        transform: scale(1.5);
+    }
+}
+
+/* 流动背景效果 */
+.flowX {
+    animation: flowX 20s linear infinite;
+}
+
+.flowY {
+    animation: flowY 20s linear infinite;
+}
+
+@keyframes flowX {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes flowY {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+/* 主容器样式 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 游戏布局容器 */
+.game-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 30px;
+    padding: 30px;
+    background-color: rgba(20, 20, 20, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 游戏左侧边栏 */
+.game-sidebar-left {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+/* 游戏右侧边栏 */
+.game-sidebar-right {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+/* 游戏规则区域 */
+.activity-rules {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.activity-rules h2 {
+    color: #4CAF50;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.activity-rules ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.activity-rules li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.activity-rules li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #4CAF50;
+    font-size: 18px;
+}
+
+/* 游戏标题 */
+.container h1 {
+    text-align: center;
+    color: #fff;
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+}
+
+/* 游戏信息区域 */
+.game-info {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 440px;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.score-board p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+}
+
+.score-board span {
+    color: #4CAF50;
+    font-size: 24px;
+    margin-left: 10px;
+    font-weight: 800;
+}
+
+/* 游戏容器 */
+.game-container {
+    position: relative;
+    background-color: #1a1a1a;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.game-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+#gameCanvas {
+    display: block;
+    background-color: #000;
+    border-radius: 5px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 游戏状态消息 */
+.game-status {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.status-message {
+    font-size: 16px;
+    color: #4CAF50;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+/* 控制按钮区域 */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    height: 50px;
+    padding: 0 20px;
+}
+
+.controls button {
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 按钮滑动背景效果 */
+.controls button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.controls button:hover::before {
+    left: 100%;
+}
+
+/* 按钮悬停效果 */
+.controls button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.controls button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 开始按钮 */
+#start-btn {
+    background-color: var(--start-btn-color, #2ecc71);
+}
+
+#start-btn:hover {
+    background-color: var(--start-btn-hover, #27ae60);
+}
+
+/* 暂停按钮 */
+#pause-btn {
+    background-color: var(--pause-btn-color, #f39c12);
+}
+
+#pause-btn:hover {
+    background-color: var(--pause-btn-hover, #e67e22);
+}
+
+/* 重置按钮 */
+#reset-btn {
+    background-color: var(--reset-btn-color, #e74c3c);
+}
+
+#reset-btn:hover {
+    background-color: var(--reset-btn-hover, #c0392b);
+}
+
+/* 清除数据按钮 */
+#clear-data-btn {
+    background-color: var(--clear-data-btn-color, #e74c3c);
+}
+
+#clear-data-btn:hover {
+    background-color: var(--clear-data-btn-hover, #c0392b);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* 颜色选择器样式 */
+.color-picker {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 440px;
+}
+
+.color-picker h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.color-picker-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    border-left: 3px solid #4CAF50;
+    transition: all 0.2s ease;
+}
+
+.color-picker-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 10px 15px;
+}
+
+.color-picker-item label {
+    font-size: 14px;
+    color: #ddd;
+    font-weight: 500;
+}
+
+.color-picker-item input[type="color"] {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: none;
+    transition: transform 0.2s ease;
+}
+
+.color-picker-item input[type="color"]:hover {
+    transform: scale(1.1);
+}
+
+/* 游戏说明 */
+.instructions {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 440px;
+}
+
+.instructions h3 {
+    color: #fff;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.instructions p {
+    color: #ddd;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* 触摸控制样式 */
+.touch-controls {
+    display: none;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.dpad-item {
+    display: flex;
+    gap: 10px;
+}
+
+.touch-button {
+    width: 70px;
+    height: 70px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    background-color: rgba(76, 175, 80, 0.8);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.1s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.touch-button:active {
+    background-color: rgba(76, 175, 80, 1);
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .game-layout {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .game-sidebar-left,
+    .game-sidebar-right {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .game-layout {
+        padding: 20px;
+        margin-top: 20px;
+    }
+    
+    .container h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        height: auto;
+    }
+    
+    .controls button {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .score-board {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .touch-controls {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .game-layout {
+        padding: 15px;
+        margin-top: 10px;
+    }
+    
+    .container h1 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+    
+    .game-info,
+    .color-picker,
+    .instructions {
+        max-width: 100%;
+    }
+    
+    .color-picker-item {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    .touch-button {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+    .game-layout {
+        border: 2px solid #fff;
+    }
+    
+    .controls button {
+        border: 2px solid #fff;
+    }
+}
+
+/* 减少动画偏好支持 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    .game-layout {
+        background-color: white;
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .controls,
+    .touch-controls,
+    .color-picker {
+        display: none;
+    }
+}
